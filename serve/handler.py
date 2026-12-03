@@ -893,6 +893,8 @@ def make_handler(target: Service | Router):
                 self._json(404, responses_error_body(text, "invalid_request_error", "model", "model_not_found"))
 
         def _openai(self, req):
+            if req.get("n") not in (None, 1):
+                raise ValueError("n: only 1 choice per request")
             messages, tools, kw = openai_to_messages(req)
             tools, force = forced_call(req.get("tool_choice"), tools, self.svc.dialect.forced_opening)   # a bad choice is a 400 before streaming
             check_format(req.get("response_format"))

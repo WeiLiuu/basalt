@@ -137,6 +137,9 @@ class MalformedInputValidation(unittest.TestCase):
                 ("/v1/chat/completions", {"model": "basalt", "messages": [{"role": "user", "content": 7}]}),
                 ("/v1/chat/completions", {"model": "basalt", "messages": [{"role": "user", "content": "hi"}],
                                           "chat_template_kwargs": "bad"}),
+                ("/v1/chat/completions", {"model": "basalt", "messages": [{"role": "user", "content": "hi"}], "n": 2}),
+                ("/v1/chat/completions", {"model": "basalt", "messages": [{"role": "user", "content": "hi"}], "n": 2,
+                                          "stream": True}),
                 ("/v1/messages", {"model": "basalt", "messages": [{"content": "no role"}]}),
                 ("/v1/messages", {"model": "basalt", "messages": [{"role": "user", "content": ["bad"]}]}),
             ]
